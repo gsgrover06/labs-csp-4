@@ -3,10 +3,18 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "forwardPorts": [5432],
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [5432, 6080, 8080],
+  "portsAttributes": {
+    "6080": { "label": "Desktop" },
+    "8080": { "label": "Tomcat" }
+  },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "remoteEnv": {
-    "CLASSPATH": ".:${containerWorkspaceFolder}/lib/postgresql.jar"
+    "CATALINA_HOME": "/home/vscode/tomcat",
+    "CLASSPATH": ".:${containerWorkspaceFolder}/lib/postgresql.jar:/home/vscode/tomcat/lib/servlet-api.jar"
   },
   "customizations": {
     "vscode": {
